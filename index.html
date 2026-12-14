@@ -20,12 +20,12 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label:fo
 </head>
 <body>
 <style>
-header{background:var(--blue);color:#fff}
+header{background:#5b2bd6;color:#fff}
 header .wrap{display:flex;align-items:center;gap:14px;padding-block:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:600 20px K2D,sans-serif;color:#fff;background:none;border:0;padding:0}
 .logo svg{flex:none}
 nav.crumb{font-size:15px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-nav.crumb .hb{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue);text-decoration:none;font-weight:700;font-size:16px;border-radius:99px;padding:8px 18px 8px 14px;min-height:44px;box-shadow:0 3px 0 #0b1f8f55;transition:transform .12s}
+nav.crumb .hb{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#5b2bd6;text-decoration:none;font-weight:700;font-size:16px;border-radius:99px;padding:8px 18px 8px 14px;min-height:44px;box-shadow:0 3px 0 #0b1f8f55;transition:transform .12s}
 nav.crumb .hb:hover{transform:translateY(-2px);background:#ffd84a;color:#141a33}
 nav.crumb .hb svg{flex:none}
 nav.crumb .sep{opacity:.7}
@@ -41,17 +41,20 @@ nav.crumb button{background:none;border:0;color:#fff;text-decoration:underline;p
 </div></header>
 
 <style>
-.hero{background:var(--blue) radial-gradient(#ffffff22 1.5px,transparent 1.6px) 0 0/22px 22px;color:#fff;padding:34px 0 86px;position:relative;overflow:hidden}
+.hero{background:radial-gradient(#ffffff22 1.5px,transparent 1.6px) 0 0/22px 22px,linear-gradient(175deg,#5b2bd6 0%,#7438ee 55%,#9b4dff 100%);color:#fff;padding:34px 0 86px;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-50% -20%;z-index:-1;background:linear-gradient(105deg,transparent 40%,#ffffff40 48%,#ffe9ff66 50%,#ffffff40 52%,transparent 60%);transform:translateX(-70%);animation:shine 4.5s ease-in-out infinite}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-180px;z-index:-1;border-radius:50%;background:radial-gradient(circle,#ff7ae655,transparent 65%);animation:glow 6s ease-in-out infinite alternate}
+@keyframes shine{0%{transform:translateX(-70%)}60%,100%{transform:translateX(70%)}}
+@keyframes glow{from{transform:translate(0,0) scale(1);opacity:.7}to{transform:translate(-120px,90px) scale(1.15);opacity:1}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{max-width:300px;margin:0 auto}}
-.hero .kick{display:inline-block;background:#fff;color:var(--blue);font-weight:700;border-radius:99px;padding:4px 14px;font-size:15px;margin-bottom:14px}
+.hero .kick{display:inline-block;background:#fff;color:#5b2bd6;font-weight:700;border-radius:99px;padding:4px 14px;font-size:15px;margin-bottom:14px}
 .hero h1{font-size:clamp(32px,5.4vw,54px);font-weight:700;line-height:1.12}
 .hero h1 em{font-style:normal;color:#ffd84a;font-size:.72em;display:inline-block;margin-top:6px}
 .hero p{max-width:560px;margin:14px 0 0;font-size:18px;opacity:.95}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.stats span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:14px;padding:8px 16px;font-size:15px}.stats b{font-size:22px;margin-right:4px}
 .hero svg.art{width:100%;height:auto;display:block}
+.hero .net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;display:block}
+@media(max-width:760px){.hero{padding-top:22px}.hero .wrap{display:block;position:relative}.hero svg.art{height:auto;position:absolute;top:-10px;right:8px;width:clamp(110px,34vw,150px)}.hero .kick,.hero h1{position:relative;z-index:1}.hero p{font-size:17px}}
 .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:-58px;position:relative}
 .lv{background:var(--bg);border:0;border-radius:22px;padding:0;text-align:left;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px #14205a24;transition:transform .18s,box-shadow .18s}
 .lv:hover:not(:disabled){transform:translateY(-5px);box-shadow:0 18px 40px #14205a38}
@@ -381,13 +384,7 @@ window.IMGS={"p31": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkG
 /* ===== ตั้งค่าฐานข้อมูล Firebase (Firestore) =====
    ใส่ค่า apiKey และ projectId จาก Firebase Console > Project settings
    ถ้าเว้นว่างไว้ ระบบจะเก็บผลไว้ในเครื่องที่ใช้ทำแบบทดสอบเท่านั้น */
-const FB={apiKey: "AIzaSyCKt2kfiW7RRcDCC9YEDdRzKi0ZvIsWNw8",
-  authDomain: "test-item-bank.firebaseapp.com",
-  projectId: "test-item-bank",
-  storageBucket: "test-item-bank.firebasestorage.app",
-  messagingSenderId: "784856522998",
-  appId: "1:784856522998:web:fb5bb6b18caf0802174cd7",
-  measurementId: "G-5X45B0BHTS"};
+const FB={apiKey:"",projectId:""};
 /* รายชื่อห้องเรียน ปีการศึกษา 2569 (แก้ไข/เพิ่มได้ที่นี่) */
 const ROOMS=["ศกร.ตำบลสันทรายงาม (ครูวินัส)", "ศกร.ตำบลหงาว (ครูเด่นนภา)", "ศรช.ตำบลเวียง (ครูอดิเรก)", "ศกร.ตำบลปล้อง (ครูศุภชัย)", "ศกร.ตำบลตับเต่า (ครูประสิทธิ์)", "ศกร.ตำบลเวียง (ครูรัชฎาภรณ์)", "ศรช.ตำบลงิ้ว (ครูทับทิม)", "ศกร.ตำบลงิ้ว (ครูกัญญ์วรา)", "ศกร.ตำบลเชียงเคี่ยน (ครูธันยพัต)", "ศกร.ตำบลแม่ลอย (ครูดวงกมล)", "ศรช.ตำบลเวียง (ครูปราณี)", "ศกร.ตำบลศรีดอนไชย (ครูชนิสา)", "ศกร.ตำบลหนองแรด (ครูวัชราพรรณ)", "ศศช.บ้านขุนต้า (ครูสรนันท์)", "ศศช.บ้านเล่าตาขาว (ครูนรินทร์ลักษณ์)", "ศศช.บ้านราษฎร์ภักดี (ครูสายสุนีย์)", "ศศช.บ้านราษฎร์รักษา (ครูวิมล)", "ศศช.บ้านขุนห้วยไคร้ (ครูสุณิศา)", "ศรช.ตำบลปล้อง (ครูชินดนัย)", "ศรช.ตำบลหงาว (ครูธวัชชัย)", "ศศช.บ้านไทยสามัคคี (ครูอนุพงษ์)"];
 const LEVELS=[DATA_P,DATA_M,{name:"ระดับมัธยมศึกษาตอนปลาย",short:"ม.ปลาย",code:"42",soon:true,sections:[]}];
@@ -429,9 +426,35 @@ async function flush(){if(!online())return;const p=store.get('exbank-pending')||
  for(const r of p){try{await pushRec(r)}catch(e){left.push(r)}}store.set('exbank-pending',left)}
 
 const HOME_IC='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>';
-function setCrumb(items){crumb.innerHTML=items.map((t,i)=>i===0&&items.length>1?`<button class="hb" data-go="0">${HOME_IC}กลับหน้าแรก</button>`:i<items.length-1?`<span class="sep">›</span><button data-go="${i}">${esc(t[0])}</button>`:`<span class="sep">›</span><span class="cur">${esc(t[0])}</span>`).join('');
+function setCrumb(items){if(items.length)startNet(null);crumb.innerHTML=items.map((t,i)=>i===0&&items.length>1?`<button class="hb" data-go="0">${HOME_IC}กลับหน้าแรก</button>`:i<items.length-1?`<span class="sep">›</span><button data-go="${i}">${esc(t[0])}</button>`:`<span class="sep">›</span><span class="cur">${esc(t[0])}</span>`).join('');
  crumb.querySelectorAll('button').forEach(b=>b.onclick=()=>items[+b.dataset.go][1]())}
 
+let netRaf=0,netObs=null;
+function startNet(cv){
+ cancelAnimationFrame(netRaf);if(netObs)netObs.disconnect();if(!cv)return;
+ const cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const RING=['#4fc3ff','#ffd84a','#7ee36b','#c9a7ff','#ff9ad5'];
+ let W=0,H=0,dpr=1,pts=[],vis=true;
+ function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(46,Math.max(16,W*H/16000)));
+  while(pts.length<n){const ring=Math.random()<.3;pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:ring?5+Math.random()*3:1.6+Math.random()*1.8,c:ring?RING[pts.length%RING.length]:null,ph:Math.random()*6.3})}
+  pts.length=n}
+ function frame(t){
+  cx.clearRect(0,0,W,H);const D=Math.min(190,Math.max(120,W/7));
+  for(const p of pts){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10}}
+  cx.lineWidth=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+   if(d<D){cx.strokeStyle=`rgba(255,255,255,${(1-d/D)*.38})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const p of pts){if(p.c){const g=still?0:Math.sin(t/700+p.ph)*1.2;
+    cx.fillStyle='rgba(255,255,255,.18)';cx.beginPath();cx.arc(p.x,p.y,p.r+5+g,0,7);cx.fill();
+    cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,p.r+2,0,7);cx.fill();
+    cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+   else{cx.fillStyle='rgba(255,255,255,.85)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}}
+  if(!still&&vis)netRaf=requestAnimationFrame(frame)}
+ size();netRaf=requestAnimationFrame(frame);
+ const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(cv);
+ netObs={disconnect(){ro.disconnect();io.disconnect()}};
+ const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis&&!still){vis=true;netRaf=requestAnimationFrame(frame)}vis=v});io.observe(cv)}
 function home(){
  state=null;setCrumb([]);location.hash='';
  const ICON=[
@@ -440,10 +463,10 @@ function home(){
   '<svg viewBox="0 0 60 60"><path d="M30 10L4 22l26 12 26-12z" fill="#fff"/><path d="M14 27v12c0 5 7 9 16 9s16-4 16-9V27l-16 7z" fill="#fff" opacity=".85"/><path d="M52 24v16" stroke="#ffd84a" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="42" r="3.5" fill="#ffd84a"/></svg>'];
  const SUBS=['ทักษะการเรียนรู้','ความรู้พื้นฐาน','การประกอบอาชีพ','ทักษะการดำเนินชีวิต','การพัฒนาสังคม'];
  const total=LEVELS.reduce((s,l)=>s+(l.soon?0:Object.keys(l.q).length),0);
- app.innerHTML=`<section class="hero"><div class="wrap"><div><span class="kick">สกร.ระดับอำเภอเทิง</span>
+ app.innerHTML=`<section class="hero"><canvas class="net" aria-hidden="true"></canvas><div class="wrap"><div><span class="kick">สกร.ระดับอำเภอเทิง</span>
  <h1>คลังข้อสอบ<br><em>ฝึกทำ รู้ผล เข้าใจเหตุผล</em></h1>
  <p>ข้อสอบปรนัย 4 ตัวเลือก แบ่ง 5 สาระ เลือกทำสาระไหนก่อนก็ได้ ส่งคำตอบแล้วเห็นคะแนน เฉลย และคำอธิบายทันที</p>
- <div class="stats"><span><b>${total}</b>ข้อสอบ</span><span><b>3</b>ระดับชั้น</span><span><b>5</b>สาระการเรียนรู้</span></div></div>
+ </div>
  <svg class="art" viewBox="0 0 420 330" aria-hidden="true">
   <ellipse cx="215" cy="300" rx="160" ry="16" fill="#0b1f8f" opacity=".35"/>
   <g transform="rotate(-8 200 170)"><rect x="95" y="40" width="210" height="260" rx="16" fill="#cfd9ff"/></g>
@@ -466,6 +489,7 @@ function home(){
   <span class="cta" style="background:${c}">${lv.soon?'ยังไม่เปิดให้ทำ':done?'ทำต่อ →':'เริ่มทำแบบทดสอบ →'}</span></div></button>`}).join('')}</div>
  <div class="how"><div><i style="background:#2346e8">1</i><p style="margin:0"><b>เลือกระดับและสาระ</b><span>ทำได้ตามลำดับที่ต้องการ</span></p></div><div><i style="background:#ff5a36">2</i><p style="margin:0"><b>ลงชื่อแล้วตอบทุกข้อ</b><span>เปลี่ยนคำตอบได้จนกว่าจะส่ง</span></p></div><div><i style="background:#11c26d">3</i><p style="margin:0"><b>ดูผลทันที</b><span>คะแนน เฉลย และเหตุผลที่ถูก</span></p></div></div></div>`;
  app.querySelectorAll('.lv:not(:disabled)').forEach(b=>b.onclick=()=>level(+b.dataset.l));
+ startNet(app.querySelector('.net'));
  scrollTo(0,0)}
 
 function level(li){
