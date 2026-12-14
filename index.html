@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คลังข้อสอบ สกร.</title>
-<meta name="claude:search" content="คลังข้อสอบปรนัย 4 ตัวเลือก แยกระดับประถมศึกษา มัธยมศึกษาตอนต้น และมัธยมศึกษาตอนปลาย ผู้เรียนเลือกทำแบบทดสอบทีละสาระได้ตามลำดับใดก็ได้ เมื่อส่งคำตอบจะเห็นคะแนน เฉลยข้อที่ถูก และคำอธิบายเหตุผล หน้าตาเป็นเว็บแอปแบบทดสอบออนไลน์สีน้ำเงินสด">
+<title>คลังข้อสอบ N-NET สกร.</title>
+<meta name="claude:search" content="คลังข้อสอบ N-NET ปรนัย 4 ตัวเลือก แยกระดับประถมศึกษา มัธยมศึกษาตอนต้น และมัธยมศึกษาตอนปลาย ผู้เรียนเลือกทำแบบทดสอบทีละสาระได้ตามลำดับใดก็ได้ เมื่อส่งคำตอบจะเห็นคะแนน เฉลยข้อที่ถูก และคำอธิบายเหตุผล หน้าตาเป็นเว็บแอปแบบทดสอบออนไลน์สีน้ำเงินสด">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=K2D:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 K2D,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:K2D,sans-serif;line-height:1.2;margin:0}
-button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,label.opt:focus-within{outline:3px solid var(--hot);outline-offset:2px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -35,7 +35,7 @@ header .who button{background:#fff2;border:1px solid #fff6;color:#fff;border-rad
 nav.crumb button{background:none;border:0;color:#fff;text-decoration:underline;padding:0}
 </style>
 <header><div class="wrap">
-<button class="logo" id="home" aria-label="กลับหน้าแรก"><svg width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="5" width="22" height="26" rx="3" fill="#fff"/><path d="M8 12h12M8 17h12M8 22h7" stroke="#2346e8" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="24" r="7" fill="#ff5a36"/><path d="M22 24l2 2 4-4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>คลังข้อสอบ</button>
+<button class="logo" id="home" aria-label="กลับหน้าแรก"><svg width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="5" width="22" height="26" rx="3" fill="#fff"/><path d="M8 12h12M8 17h12M8 22h7" stroke="#2346e8" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="24" r="7" fill="#ff5a36"/><path d="M22 24l2 2 4-4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>คลังข้อสอบ N-NET</button>
 <nav class="crumb" id="crumb"></nav>
 <div class="who" id="who"></div>
 </div></header>
@@ -402,13 +402,14 @@ const online=()=>FB.apiKey&&FB.projectId;
 const getUser=()=>store.get('exbank-user');
 function showWho(){const u=getUser(),w=document.getElementById('who');
  w.innerHTML=u?`<span>${esc(u.name)} · ${esc(u.room)}</span><button id="chg">เปลี่ยนผู้ทำ</button>`:'';
- if(u)document.getElementById('chg').onclick=()=>{const s=state;register(s?()=>quiz(s.li,s.si):home,true)}}
-function register(next,change){
- const u=change?{}:(getUser()||{});setCrumb([]);
+ if(u)document.getElementById('chg').onclick=()=>{const s=state;register(s?()=>quiz(s.li,s.si):home,true,s?()=>quiz(s.li,s.si):home)}}
+function register(next,change,back){
+ back=back||home;const u=change?{}:(getUser()||{});setCrumb([["หน้าแรก",home],["ลงชื่อ"]]);
  app.innerHTML=`<div class="wrap"><form class="reg" id="rf" novalidate><h1>ลงชื่อก่อนเริ่มทำแบบทดสอบ</h1><p>กรอกชื่อ-สกุล และเลือกห้องเรียนก่อนเริ่มทำแบบทดสอบ ระบบจะบันทึกผลของคุณไว้</p>
  <label class="fld"><span>ชื่อ-สกุล</span><input id="fn" autocomplete="name" maxlength="80" placeholder="เช่น นายสมชาย ใจดี" value="${esc(u.name||'')}"></label>
  <label class="fld"><span>ห้องเรียน</span><select id="fr"><option value="">— เลือกห้องเรียน —</option>${ROOMS.map(r=>`<option${r===u.room?' selected':''}>${esc(r)}</option>`).join('')}</select></label>
- <div class="err" id="fe" role="alert"></div><button class="btn hot" style="width:100%">เริ่มทำแบบทดสอบ</button></form></div>`;
+ <div class="err" id="fe" role="alert"></div><button class="btn hot" style="width:100%">เริ่มทำแบบทดสอบ</button><button type="button" class="btn alt" id="fback" style="width:100%;margin-top:10px">← ย้อนกลับ (ยังไม่ทำแบบทดสอบ)</button></form></div>`;
+ document.getElementById('fback').onclick=back;
  const f=document.getElementById('rf');document.getElementById('fn').focus();
  f.onsubmit=e=>{e.preventDefault();
   const name=document.getElementById('fn').value.trim().replace(/\s+/g,' '),room=document.getElementById('fr').value.trim().replace(/\s+/g,' ');
@@ -464,7 +465,7 @@ function home(){
  const SUBS=['ทักษะการเรียนรู้','ความรู้พื้นฐาน','การประกอบอาชีพ','ทักษะการดำเนินชีวิต','การพัฒนาสังคม'];
  const total=LEVELS.reduce((s,l)=>s+(l.soon?0:Object.keys(l.q).length),0);
  app.innerHTML=`<section class="hero"><canvas class="net" aria-hidden="true"></canvas><div class="wrap"><div><span class="kick">สกร.ระดับอำเภอเทิง</span>
- <h1>คลังข้อสอบ<br><em>ฝึกทำ รู้ผล เข้าใจเหตุผล</em></h1>
+ <h1>คลังข้อสอบ <span style="white-space:nowrap">N-NET</span><br><em>ฝึกทำ รู้ผล เข้าใจเหตุผล</em></h1>
  <p>ข้อสอบปรนัย 4 ตัวเลือก แบ่ง 5 สาระ เลือกทำสาระไหนก่อนก็ได้ ส่งคำตอบแล้วเห็นคะแนน เฉลย และคำอธิบายทันที</p>
  </div>
  <svg class="art" viewBox="0 0 420 330" aria-hidden="true">
@@ -520,7 +521,7 @@ function body(lv,sec,mode,ans,filter){
   return h||m?`<h3 class="parth">${esc(p.n)}</h3>${m}${h}`:''}).join('')}
 
 function quiz(li,si){
- if(!getUser())return register(()=>quiz(li,si));
+ if(!getUser())return register(()=>quiz(li,si),false,()=>level(li));
  const lv=LEVELS[li],sec=lv.sections[si],list=have(lv,sec);
  state={li,si,ans:{},t0:Date.now()};location.hash='lv'+li+'-s'+si;
  setCrumb([["หน้าแรก",home],[lv.short,()=>level(li)],[sec.t.split(' ').slice(0,2).join(' ')]]);
